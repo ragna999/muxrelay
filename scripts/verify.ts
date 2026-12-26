@@ -8,7 +8,7 @@ import {
   deriveWAddress,
   parseWAddress,
   type Payment,
-} from "@muxorbit/sdk"
+} from "@muxrelay/sdk"
 import { VAULT, DEPLOY, FIRST_TRANSFER } from "../packages/sdk/src/demo.ts"
 import { Asset } from "@stellar/stellar-sdk"
 import archive from "../docs/testnet.json" with { type: "json" }

@@ -23,12 +23,12 @@ import {
   Landmark,
   AtSign,
   ArrowLeft,
-  Orbit,
+  FlaskConical,
   Link2,
   Info,
   Unplug,
 } from "lucide-react"
-import { formatXLM, parseWAddress, deriveWAddress, stroops } from "@muxorbit/sdk"
+import { formatXLM, parseWAddress, deriveWAddress, stroops } from "@muxrelay/sdk"
 import { OWNER, VAULT, TREASURY, DEPLOY } from "../../../packages/sdk/src/demo.ts"
 import type { Invoice, View, Receipt } from "../../api/src/records.ts"
 import { Brand, Planet, Progress, amount } from "./visual"
@@ -36,7 +36,7 @@ import { getView, hosted, create, link, post, snapshot } from "./data"
 import { submit, confirmation, connect, type Wallet as Account } from "./wallet"
 import "./style.css"
 
-const docs = "https://github.com/ragna999/muxorbit"
+const docs = "https://github.com/ragna999/muxrelay"
 const explorer = "https://stellar.expert/explorer/testnet/tx/"
 const nav = [
   { name: "Overview", icon: LayoutDashboard },
@@ -1001,7 +1001,7 @@ function App() {
                     disabled={!!connecting}
                     onClick={() => connectTo(true)}
                   >
-                    <Orbit />
+                    <FlaskConical />
                     Try a Testnet wallet
                   </button>
                   <p>

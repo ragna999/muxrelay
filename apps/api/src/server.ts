@@ -10,7 +10,7 @@ const port = Number(process.env.PORT || 4173)
 const host = "127.0.0.1"
 const url = "http://" + host + ":" + port
 const assets = resolve("apps/web/dist")
-const folder = process.env.MUXORBIT_DATA || ".local"
+const folder = process.env.MUXRELAY_DATA || process.env.MUXORBIT_DATA || ".local"
 mkdirSync(folder, { recursive: true, mode: 0o700 })
 const store = new Store(resolve(folder, "testnet.sqlite"), true)
 if (!store.position())
@@ -71,8 +71,8 @@ const server = createServer(async (req, res) => {
         const created = receive(
           store,
           key,
-          String(req.headers["x-orbit-time"]),
-          String(req.headers["x-orbit-signature"]),
+          String(req.headers["x-muxrelay-time"] ?? req.headers["x-orbit-time"]),
+          String(req.headers["x-muxrelay-signature"] ?? req.headers["x-orbit-signature"]),
           body,
         )
         return respond(200, { created })
@@ -133,7 +133,7 @@ async function flush() {
   }
 }
 server.listen(port, host, () => {
-  console.log("MuxOrbit • Stellar Testnet • " + url)
+  console.log("MuxRelay • Stellar Testnet • " + url)
   void poll()
   void flush()
 })

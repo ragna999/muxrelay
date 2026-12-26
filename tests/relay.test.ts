@@ -8,7 +8,7 @@ import {
   stroops,
   XLM,
   type Payment,
-} from "@muxorbit/sdk"
+} from "@muxrelay/sdk"
 import { VAULT, OWNER } from "../packages/sdk/src/demo.ts"
 import { Store } from "../apps/api/src/store.ts"
 import { receive, signature, deliver, assertRetention } from "../apps/api/src/worker.ts"
@@ -113,7 +113,7 @@ test("late, missing ID and unknown ID payments go to review", () => {
   expect(s.view(130).items[0].status).toBe("Paid")
 })
 test("rollback prevents a partial checkpoint, reopening recovers it", () => {
-  const path = join(mkdtempSync(join(tmpdir(), "orbit-")), "test.sqlite")
+  const path = join(mkdtempSync(join(tmpdir(), "muxrelay-")), "test.sqlite")
   const a = new Store(path, true)
   a.ingest(events.slice(0, 2), "first", 1)
   expect(() => a.ingest([events[2], { ...receipt, amount: "invalid" }], "bad", 2)).toThrow()

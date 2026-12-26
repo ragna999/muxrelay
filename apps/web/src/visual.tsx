@@ -1,27 +1,12 @@
 import React from "react"
 import type { Invoice } from "../../api/src/records.ts"
-import { formatXLM } from "@muxorbit/sdk"
+import { formatXLM } from "@muxrelay/sdk"
 
 export function Brand() {
   return (
     <div className="brand">
-      <svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true">
-        <g transform="rotate(-36 20 20)">
-          <circle cx="20" cy="20" r="13.7" fill="#6246ee" />
-          <ellipse cx="20" cy="20" rx="20" ry="6.3" stroke="white" strokeWidth="4.6" fill="none" />
-          <ellipse
-            cx="20"
-            cy="20"
-            rx="19.2"
-            ry="5.7"
-            stroke="#6246ee"
-            strokeWidth="2.4"
-            fill="none"
-          />
-          <circle cx="30.5" cy="5.8" r="3" fill="#6246ee" />
-        </g>
-      </svg>
-      MuxOrbit
+      <img src="/relay.svg" width="38" height="38" alt="" />
+      MuxRelay
     </div>
   )
 }

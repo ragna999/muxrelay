@@ -1,4 +1,4 @@
-import { deriveWAddress, stroops, type Payment } from "@muxorbit/sdk"
+import { deriveWAddress, stroops, type Payment } from "@muxrelay/sdk"
 import { VAULT } from "../../../packages/sdk/src/demo.ts"
 
 export type Route = {

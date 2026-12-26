@@ -1,5 +1,5 @@
 {
-  "name": "muxorbit",
+  "name": "muxrelay",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -14,12 +14,12 @@
     "check": "tsc --noEmit",
     "test": "vitest run",
     "test:browser": "node --import tsx tests/browser.ts",
-    "orbit": "node --import tsx scripts/orbit.ts",
+    "relay": "node --import tsx scripts/relay.ts",
     "build:hosted": "vite build apps/web --mode hosted --outDir dist-hosted",
     "verify": "node --import tsx scripts/verify.ts"
   },
   "dependencies": {
-    "@muxorbit/sdk": "workspace:*",
+    "@muxrelay/sdk": "workspace:*",
     "@stellar/stellar-sdk": "17.4.0",
     "@stellar/freighter-api": "^6.0.0",
     "@fontsource-variable/manrope": "^5.2.5",

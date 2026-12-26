@@ -1,4 +1,4 @@
-# MuxOrbit development
+# MuxRelay development
 
 Read README.md for setup, public evidence and the two runtime modes. Always work on Stellar Testnet. Do not commit keys, local SQLite files, Vercel metadata, test profiles or wallet configuration.
 

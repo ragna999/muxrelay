@@ -1,6 +1,6 @@
 import { createHmac, timingSafeEqual } from "node:crypto"
 import { Asset } from "@stellar/stellar-sdk"
-import { server, checkNetwork, readPayments, TESTNET } from "@muxorbit/sdk"
+import { server, checkNetwork, readPayments, TESTNET } from "@muxrelay/sdk"
 import { VAULT } from "../../../packages/sdk/src/demo.ts"
 import archive from "../../../docs/testnet.json" with { type: "json" }
 import type { Store } from "./store.ts"
@@ -41,8 +41,8 @@ export async function deliver(store: Store, key: string, url: string) {
         signal: AbortSignal.timeout(4000),
         headers: {
           "Content-Type": "application/json",
-          "X-Orbit-Time": timestamp,
-          "X-Orbit-Signature": sig,
+          "X-MuxRelay-Time": timestamp,
+          "X-MuxRelay-Signature": sig,
         },
       })
       ok = response.ok

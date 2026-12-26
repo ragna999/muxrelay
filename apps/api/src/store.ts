@@ -1,6 +1,6 @@
 import { DatabaseSync } from "node:sqlite"
 import { randomBytes } from "node:crypto"
-import { stroops, type Payment } from "@muxorbit/sdk"
+import { stroops, type Payment } from "@muxrelay/sdk"
 import { VAULT } from "../../../packages/sdk/src/demo.ts"
 import { asInvoice, classify, demoRequests, type Route, type Receipt } from "./records.ts"
 

@@ -7,7 +7,7 @@ const browser = await chromium.launch({ channel: "chrome", headless: true })
 const merchant = await browser.newPage()
 const buyer = await browser.newPage({ viewport: { width: 390, height: 844 } })
 try {
-  const root = "https://muxorbit.vercel.app/"
+  const root = "https://muxrelay.vercel.app/"
   await merchant.goto(root)
   await merchant.getByText(/Synced to ledger/).waitFor()
   await merchant.getByRole("button", { name: "New invoice", exact: true }).click()

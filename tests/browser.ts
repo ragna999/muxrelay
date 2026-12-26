@@ -7,11 +7,11 @@ import assert from "node:assert/strict"
 
 const remote = process.env.DEMO_URL
 const root = remote || "http://127.0.0.1:4174/"
-const folder = mkdtempSync(join(tmpdir(), "orbit-browser-"))
+const folder = mkdtempSync(join(tmpdir(), "muxrelay-browser-"))
 const app = remote
   ? null
   : spawn(process.execPath, ["--import", "tsx", "apps/api/src/server.ts"], {
-      env: { ...process.env, PORT: "4174", MUXORBIT_DATA: folder },
+      env: { ...process.env, PORT: "4174", MUXRELAY_DATA: folder },
       stdio: "inherit",
     })
 const errors: string[] = []
@@ -25,6 +25,9 @@ async function exercise() {
     })
     page.setDefaultTimeout(9000)
     await page.goto(root)
+    assert.equal(await page.title(), "MuxRelay · Stellar Testnet")
+    await page.getByText("MuxRelay", { exact: true }).first().waitFor()
+    assert((await page.request.get(new URL("/relay.svg", root).href)).ok())
     const by = (s: string) => page.getByRole("button", { name: s, exact: true })
     await page.getByText("Studio license", { exact: true }).first().waitFor()
     await page.evaluate(() => document.fonts.ready)

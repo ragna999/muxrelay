@@ -7,7 +7,7 @@ import {
   deriveWAddress,
   buildTransferToWAddress,
   stroops,
-} from "@muxorbit/sdk"
+} from "@muxrelay/sdk"
 import { VAULT } from "../packages/sdk/src/demo.ts"
 import { demoRequests } from "../apps/api/src/records.ts"
 
@@ -69,4 +69,4 @@ else if (cmd === "pay" && arg && amount) {
     if (!demoRequests.some((r) => r.id === id)) throw new Error("Missing invoice")
     await pay(payer, deriveWAddress(VAULT, id), xlm)
   }
-} else throw new Error("Usage: pnpm orbit address <id> | decode <W> | pay <W> <Testnet XLM>")
+} else throw new Error("Usage: pnpm relay address <id> | decode <W> | pay <W> <Testnet XLM>")

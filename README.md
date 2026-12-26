@@ -1,10 +1,10 @@
-# MuxOrbit
+# MuxRelay
 
-**Which order should the store unlock when two buyers owe the same amount?** MuxOrbit routes each invoice to a different Stellar `W…` address on one Soroban vault. The buyer can pay in installments without typing a memo. A sample store shows how to fulfill the order once even when notifications are retried.
+**Which order should the store unlock when two buyers owe the same amount?** MuxRelay routes each invoice to a different Stellar `W…` address on one Soroban vault. The buyer can pay in installments without typing a memo. A sample store shows how to fulfill the order once even when notifications are retried.
 
-[Open the live demo](https://muxorbit.vercel.app/) · [Inspect the vault](https://lab.stellar.org/r/testnet/contract/CCPE5HNNO7KRB6ACEUU5FXNHEWB5DXESSIDMEWB6KKDMOQLP5C3UE2BG) · [Review recorded Testnet events](docs/testnet.json)
+[Open the live demo](https://muxrelay.vercel.app/) · [Inspect the vault](https://lab.stellar.org/r/testnet/contract/CCPE5HNNO7KRB6ACEUU5FXNHEWB5DXESSIDMEWB6KKDMOQLP5C3UE2BG) · [Review recorded Testnet events](docs/testnet.json)
 
-![MuxOrbit dashboard showing invoice progress and a shared vault](docs/overview.png)
+![MuxRelay dashboard showing invoice progress and a shared vault](docs/overview.png)
 
 ## Try it in two minutes
 
@@ -21,13 +21,13 @@
 Use Node.js 22.13 or newer with built-in SQLite and pnpm 12.29.0. Tested on Node.js 26.10.0. The app has no required environment variables, wallet credentials, Rust toolchain or database service.
 
 ```sh
-git clone https://github.com/ragna999/muxorbit.git
-cd muxorbit
+git clone https://github.com/ragna999/muxrelay.git
+cd muxrelay
 pnpm install --frozen-lockfile --ignore-scripts
 pnpm dev
 ```
 
-Open [127.0.0.1:4173](http://127.0.0.1:4173). The startup command builds the UI and runs the API, event worker and example store on loopback. Optional `PORT` changes the port and `MUXORBIT_DATA` selects another data directory. The default is `.local/`. Keep the process running to ingest payments while the tab is closed.
+Open [127.0.0.1:4173](http://127.0.0.1:4173). The startup command builds the UI and runs the API, event worker and example store on loopback. Optional `PORT` changes the port and `MUXRELAY_DATA` selects another data directory. The default is `.local/`. Keep the process running to ingest payments while the tab is closed.
 
 | Capability | Vercel | Local app |
 | --- | --- | --- |
@@ -68,7 +68,7 @@ Stellar Protocol 30 · native XLM · amounts stored in stroops.
 The [SDK](packages/sdk/src/index.ts) wraps Stellar JS SDK 17.4.0. A W address encodes one contract and one unsigned 64-bit routing ID, as specified in [CAP-84](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0084.md). The same base contract is visible in every address. There is one on-chain balance, no privacy guarantee and no independent withdrawal authority per ID.
 
 ```ts
-import { deriveWAddress, parseWAddress, readPayments, server } from "@muxorbit/sdk"
+import { deriveWAddress, parseWAddress, readPayments, server } from "@muxrelay/sdk"
 
 const vault = "CCPE5HNNO7KRB6ACEUU5FXNHEWB5DXESSIDMEWB6KKDMOQLP5C3UE2BG"
 const address = deriveWAddress(vault, "1042")
@@ -78,7 +78,7 @@ const { latestLedger } = await rpc.getHealth()
 const { payments, cursor } = await readPayments(rpc, vault, { startLedger: latestLedger })
 ```
 
-- Use `pnpm orbit address 1042` or `pnpm orbit decode <W_ADDRESS>` from this workspace. For a new invoice, `pnpm orbit pay <W_ADDRESS> 1` sends 1 Testnet XLM with a throwaway Friendbot account. Check transaction status before retrying.
+- Use `pnpm relay address 1042` or `pnpm relay decode <W_ADDRESS>` from this workspace. For a new invoice, `pnpm relay pay <W_ADDRESS> 1` sends 1 Testnet XLM with a throwaway Friendbot account. Check transaction status before retrying.
 - A direct transfer calls the native Stellar Asset Contract. The receipt contains the base destination and `to_muxed_id`. The recipient vault has no callback. The worker validates the network, emitting contract, recipient, amount and event ID.
 - The [SQLite store](apps/api/src/store.ts) records event IDs, credited totals, notification jobs and cursor in one transaction. Multiple events can share a transaction hash. Late or unidentified payments require review. The first crossing of the invoice total queues one notification. Overpayments are flagged, with no automatic refunds.
 - The [sample receiver](apps/api/src/worker.ts) checks an HMAC-SHA256 of the timestamp and raw payload with a five-minute tolerance. Delivery retries up to five attempts. A unique order key prevents duplicate activation even after a crash. This is a loopback example with a per-process secret.
@@ -109,4 +109,4 @@ If Apple’s linker reports an unsupported architecture in a newer macOS SDK, se
 
 ## License
 
-[MIT](LICENSE) © 2026 MuxOrbit contributors. Inter and Manrope retain their SIL Open Font Licenses in [public](apps/web/public). Each web build includes third-party notices.
+[MIT](LICENSE) © 2026 MuxRelay contributors. Inter and Manrope retain their SIL Open Font Licenses in [public](apps/web/public). Each web build includes third-party notices.

@@ -7,7 +7,7 @@ import {
   stroops,
   deriveWAddress,
   type Payment,
-} from "@muxorbit/sdk"
+} from "@muxrelay/sdk"
 import { VAULT } from "../../../packages/sdk/src/demo.ts"
 import {
   asInvoice,
@@ -20,7 +20,8 @@ import {
 import proof from "../../../docs/testnet.json"
 
 export const hosted = import.meta.env.MODE === "hosted"
-const storage = "muxorbit-" + VAULT
+const storage = "muxrelay-" + VAULT
+const legacyStorage = "muxorbit-" + VAULT
 const client = server()
 const known = new Map<string, Payment>((proof.events as Payment[]).map((p) => [p.id, p]))
 let balance = proof.balance,
@@ -30,7 +31,8 @@ let balance = proof.balance,
 let next = 0,
   sync = "Connecting",
   gap = false
-const saved = (): Route[] => JSON.parse(localStorage.getItem(storage) ?? "[]")
+const saved = (): Route[] =>
+  JSON.parse(localStorage.getItem(storage) ?? localStorage.getItem(legacyStorage) ?? "[]")
 export const link = (i: Invoice) => {
   const path = location.origin + location.pathname + "#/pay/" + i.id
   if (!hosted || demoRequests.some((r) => r.id === i.id)) return path

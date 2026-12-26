@@ -5,7 +5,7 @@ import {
   buildWithdraw,
   checkNetwork,
   server,
-} from "@muxorbit/sdk"
+} from "@muxrelay/sdk"
 import { VAULT, OWNER } from "../../../packages/sdk/src/demo.ts"
 
 export type Wallet = { address: string; demo?: Keypair }
